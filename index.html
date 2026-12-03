@@ -9841,6 +9841,336 @@ function heroBrand(){ const eb = document.querySelector('.hero .eyebrow'), h = d
 { const wrap = f => function(){ const r = f.apply(this, arguments); try{ heroBrand(); }catch(e){} return r; };
   renderHero = wrap(renderHero); renderLgHero = wrap(renderLgHero); heroMode = wrap(heroMode); try{ heroBrand(); }catch(e){} }
 </script>
+<!--cs-particles-start-->
+<style id="cs-particles">
+/* ---- Particle / Photo portraits and logos ---- */
+.pv-host{position:relative}
+.pv-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:4;opacity:0;transition:opacity .35s ease;touch-action:pan-y;cursor:crosshair;pointer-events:auto}
+.pv-host.pv-ready .pv-cv{opacity:1}
+html[data-pmode="particle"] .pv-host.pv-ready .pv-src{opacity:0 !important;transition:opacity .3s ease}
+html[data-pmode="photo"] .pv-cv{opacity:0;visibility:hidden;pointer-events:none}
+html[data-pmode="photo"] .pv-host.pv-noimg .pv-cv{opacity:1;visibility:visible}
+
+/* Particle / Photo switch */
+.pv-seg{display:inline-flex;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.6);border-radius:999px;padding:2px;gap:2px;position:relative;z-index:6;max-width:100%}
+.pv-seg button{appearance:none;border:0;background:transparent;color:#aeb3b9;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:28px;transition:background .2s,color .2s}
+.pv-seg button:hover{color:#fff}
+.pv-seg button[aria-pressed="true"]{background:var(--pv-a,#fff);color:var(--pv-ink,#000)}
+.pv-seg button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.pv-seg.sm button{font-size:10px;padding:5px 9px;min-height:24px;letter-spacing:.1em}
+.pcard .pv-row{display:flex;justify-content:center;margin:-2px 0 8px}
+.pcard .pc-face.pv-host{overflow:hidden}
+.pcard .pc-face .pv-cv{border-radius:50%}
+
+/* Team-page logo */
+.pv-logo{display:inline-flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.pv-logo .pv-box{position:relative;width:clamp(72px,9vw,112px);height:clamp(72px,9vw,112px)}
+.pv-logo .pv-box > img.pb-logo{position:absolute;inset:0;width:100%;height:100%}
+
+/* Split view in the player panel */
+.pv-split{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#050506;overflow:hidden}
+.pv-split::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 90% at 25% 60%,color-mix(in srgb,var(--pv-a,#888) 30%,transparent),transparent 70%),radial-gradient(ellipse 50% 80% at 62% 55%,color-mix(in srgb,var(--pv-s,#888) 16%,transparent),transparent 70%);pointer-events:none}
+.pv-split-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 36px 0}
+.pv-kick{font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted,#8d939b)}
+.pv-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.1fr);gap:0 28px;padding:6px 36px 26px;align-items:stretch}
+.pv-cell{min-width:0;display:flex;flex-direction:column;align-items:center}
+.pv-stage{position:relative;width:100%;aspect-ratio:4/5;max-height:340px}
+.pv-stage.logo{aspect-ratio:1/1;max-width:300px}
+.pv-cap{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(1.25rem,2.2vw,1.7rem);letter-spacing:.04em;text-transform:uppercase;margin-top:8px;text-align:center;line-height:1.05;overflow-wrap:anywhere}
+.pv-team .pv-cap{font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:700;color:#fff}
+.pv-team .pv-cap small{display:block;font-size:.5em;letter-spacing:.3em;color:var(--pv-t,#aaa);margin-bottom:4px}
+.pv-stats{min-width:0;align-self:center;display:flex;flex-direction:column;gap:14px}
+.pv-stats h5{font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted,#8d939b);margin:0 0 6px}
+.pv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#222);border:1px solid var(--line,#222)}
+.pv-tiles div{background:rgba(5,5,6,.9);padding:10px 10px 9px;min-width:0}
+.pv-tiles b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1}
+.pv-tiles span{font-family:"Barlow Condensed",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--muted,#8d939b);text-transform:uppercase}
+@media (max-width:900px){
+  .pv-split-top{padding:12px 16px 0}
+  .pv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding:6px 16px 20px}
+  .pv-stats{grid-column:1 / -1}
+  .pv-stage{max-height:260px}
+  .pv-team .pv-cap{font-size:clamp(1.3rem,6vw,1.8rem)}
+}
+@media (prefers-reduced-motion:reduce){.pv-cv{transition:none}}
+</style>
+<script id="cs-particles-js">
+/* ================= Particle / Photo portraits and logos =================
+   Any portrait or logo is sampled into a fixed-size point cloud that springs between pictures, flees the pointer and settles back.
+   One global mode (Particle by default); every switch on the page drives it. Photos stay in the DOM, so Photo is an instant CSS swap.
+   Image fallback chain: the picture itself (CORS-clean) -> optional window.CS_IMG_PROXY(url) -> a silhouette / emblem drawn in the team's own colours. */
+(function(){
+'use strict';
+if(window.CSParticles) return;
+const root = document.documentElement;
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let mode = 'particle'; root.dataset.pmode = mode;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const hex2rgb = h => { h = String(h || '').trim().replace('#', ''); if(h.length === 3) h = h.replace(/(.)/g, '$1$1'); if(!/^[0-9a-f]{6}$/i.test(h)) return null; const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const rgb2hex = (r, g, b) => '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+const lumOf = (r, g, b) => (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+function rgb2hsl(r, g, b){ r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
+  if(mx !== mn){ const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+function hsl2rgb(h, s, l){ if(s === 0){ const v = l * 255; return [v, v, v]; } const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = t => { if(t < 0) t += 1; if(t > 1) t -= 1; return t < 1/6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2/3 ? p + (q - p) * (2/3 - t) * 6 : p; };
+  return [f(h + 1/3) * 255, f(h) * 255, f(h - 1/3) * 255]; }
+const chroma = (r, g, b) => (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+function hash(str){ let h = 2166136261; for(let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619); return h >>> 0; }
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function liftTo(rgb, minL){ const [h, s, l] = rgb2hsl(rgb[0], rgb[1], rgb[2]); return l >= minL ? rgb : hsl2rgb(h, s, minL); }
+
+/* ---------- team colours: primary / secondary from the app's own metadata, accent = whichever reads on black ---------- */
+function paletteFor(el, abHint){
+  let p = null, s = null;
+  const tryT = ab => { if(!ab) return; try{ const t = (typeof T !== 'undefined' && T[ab]) || (typeof NF !== 'undefined' && NF && NF.T && NF.T[ab]); if(t && hex2rgb(t.p)){ p = t.p; s = hex2rgb(t.s) ? t.s : null; } }catch(e){} };
+  tryT(abHint);
+  if(!p){ try{ const cs = getComputedStyle(el.closest('[style*="--tp"]') || el); const a = cs.getPropertyValue('--tp').trim(), b = cs.getPropertyValue('--ts').trim(); if(hex2rgb(a)){ p = a; s = hex2rgb(b) ? b : null; } }catch(e){} }
+  if(!p){ try{ const g = (el.closest('.team-hero, .pb-top') || document).querySelector('.tglow'); const m = g && /#[0-9a-f]{6}/i.exec(g.getAttribute('style') || ''); if(m) p = m[0]; }catch(e){} }
+  if(!p){ try{ const f = el.closest('[style*="--fc"]') || el.querySelector('[style*="--fc"]'); const m = f && /--fc:\s*(#[0-9a-f]{6})/i.exec(f.getAttribute('style') || ''); if(m) p = m[1]; }catch(e){} }
+  if(!p) p = '#5b6470'; if(!s) s = '#d7dbe0';
+  const lp = lumOf(...hex2rgb(p)), ls = lumOf(...hex2rgb(s));
+  const a = lp >= 0.2 ? p : ls >= 0.2 ? s : '#9aa3ad';
+  const t = lp >= 0.35 ? p : ls >= 0.35 ? s : rgb2hex(...liftTo(hex2rgb(a), 0.62));   // readable on black
+  return {p, s, a, t, ink: lumOf(...hex2rgb(a)) > 0.55 ? '#000' : '#fff'};
+}
+function abbrOf(el){ const n = el.closest('[data-team],[data-nteam]') || el.querySelector('[data-team],[data-nteam]'); const v = n && (n.dataset.team || n.dataset.nteam); return v ? String(v).split('-')[0] : ''; }
+
+/* ---------- image loading (never throws; null means "draw a fallback") ---------- */
+const imgCache = new Map();
+function loadImage(url){
+  if(!url || /^data:,?$/.test(url)) return Promise.resolve(null);
+  if(imgCache.has(url)) return imgCache.get(url);
+  const tryLoad = src => new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  const p = tryLoad(url).then(im => { if(im) return im; const px = window.CS_IMG_PROXY; return typeof px === 'function' ? tryLoad(px(url)) : null; });
+  imgCache.set(url, p); return p;
+}
+
+/* ---------- sampling: image -> weighted candidate pixels with depth, colour and a dominant palette ---------- */
+function analyze(data, W, H, kind){
+  const N = W * H; let transp = 0;
+  for(let i = 0; i < N; i++) if(data[i * 4 + 3] < 200) transp++;
+  const hasAlpha = transp / N > 0.04, mask = new Uint8Array(N); let bg = null;
+  if(!hasAlpha){ let r = 0, g = 0, b = 0, c = 0; const add = (x, y) => { const o = (y * W + x) * 4; r += data[o]; g += data[o + 1]; b += data[o + 2]; c++; };
+    for(let x = 0; x < W; x++){ add(x, 0); add(x, H - 1); } for(let y = 1; y < H - 1; y++){ add(0, y); add(W - 1, y); } bg = [r / c, g / c, b / c]; }
+  let area = 0, x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const i = y * W + x, o = i * 4; let on = data[o + 3] >= 48;
+    if(on && bg){ const dr = data[o] - bg[0], dg = data[o + 1] - bg[1], db = data[o + 2] - bg[2]; on = dr * dr + dg * dg + db * db > 1800; }
+    if(on){ mask[i] = 1; area++; if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; } }
+  if(area < N * 0.02) return null;
+  // inner distance to the silhouette edge (chamfer): the bulge that makes the bust read as 3D
+  const dist = new Float32Array(N);
+  for(let i = 0; i < N; i++) dist[i] = mask[i] ? 1e4 : 0;
+  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){ const i = y * W + x; if(!mask[i]) continue;
+    dist[i] = Math.min(dist[i], x > 0 ? dist[i - 1] + 1 : 1, y > 0 ? dist[i - W] + 1 : 1, x > 0 && y > 0 ? dist[i - W - 1] + 1.414 : 1, x < W - 1 && y > 0 ? dist[i - W + 1] + 1.414 : 1); }
+  let maxd = 1;
+  for(let y = H - 1; y >= 0; y--) for(let x = W - 1; x >= 0; x--){ const i = y * W + x; if(!mask[i]) continue;
+    dist[i] = Math.min(dist[i], x < W - 1 ? dist[i + 1] + 1 : 1, y < H - 1 ? dist[i + W] + 1 : 1, x < W - 1 && y < H - 1 ? dist[i + W + 1] + 1.414 : 1, x > 0 && y < H - 1 ? dist[i + W - 1] + 1.414 : 1); if(dist[i] > maxd) maxd = dist[i]; }
+  const L = new Float32Array(N); for(let i = 0; i < N; i++){ const o = i * 4; L[i] = lumOf(data[o], data[o + 1], data[o + 2]); }
+  const cx = [], cy = [], cw = [], cr = [], cg = [], cb = [], cd = [], buckets = new Map(); let total = 0, chromaSum = 0;
+  for(let y = y0; y <= y1; y++) for(let x = x0; x <= x1; x++){ const i = y * W + x; if(!mask[i]) continue; const o = i * 4, r = data[o], g = data[o + 1], b = data[o + 2];
+    const ed = Math.abs(L[x < W - 1 ? i + 1 : i] - L[x > 0 ? i - 1 : i]) + Math.abs(L[y < H - 1 ? i + W : i] - L[y > 0 ? i - W : i]);
+    let w = 1 + 1.8 * Math.min(1, ed * 2.2); if(kind === 'bust' && dist[i] < 2.2) w *= 1.4;
+    cx.push(x); cy.push(y); cw.push(w); cr.push(r); cg.push(g); cb.push(b); cd.push(dist[i]); total += w; chromaSum += chroma(r, g, b);
+    const k = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4), e = buckets.get(k) || {n: 0, r: 0, g: 0, b: 0}; e.n++; e.r += r; e.g += g; e.b += b; buckets.set(k, e); }
+  // dominant colours: biggest buckets that are not background-ish white/black/grey, merged when close
+  const list = [...buckets.values()].map(e => ({n: e.n, c: [e.r / e.n, e.g / e.n, e.b / e.n]})).sort((a, b) => b.n - a.n), pal = [];
+  const pick = strict => { for(const e of list){ const [r, g, b] = e.c, l = lumOf(r, g, b); if(strict && (chroma(r, g, b) < 0.16 || l < 0.1 || l > 0.93)) continue;
+    if(pal.every(q => (q[0] - r) ** 2 + (q[1] - g) ** 2 + (q[2] - b) ** 2 > 3600)){ pal.push(e.c); if(pal.length >= 3) return; } } };
+  pick(true); if(!pal.length) pick(false);
+  return {W, H, x0, y0, x1, y1, cx, cy, cw, cr, cg, cb, cd, total, maxd, count: cx.length, pal: pal.map(c => rgb2hex(...c)), mono: chromaSum / cx.length < 0.1, kind};
+}
+function sampleImage(im, kind){
+  const iw = im.naturalWidth, ih = im.naturalHeight; if(!iw || !ih) return null;
+  const lim = kind === 'logo' ? 128 : 168, sc = Math.min(lim / iw, lim / ih, 1), W = Math.max(8, Math.round(iw * sc)), H = Math.max(8, Math.round(ih * sc));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d', {willReadFrequently: true});
+  try{ ctx.drawImage(im, 0, 0, W, H); return analyze(ctx.getImageData(0, 0, W, H).data, W, H, kind); }catch(e){ return null; }   // tainted canvas or decode failure
+}
+
+/* ---------- fallbacks drawn in the team's own colours: bust silhouette, or an emblem with the team code ---------- */
+function fallbackAnalysis(kind, pal, label){
+  const W = kind === 'logo' ? 128 : 120, H = kind === 'logo' ? 128 : 150, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', {willReadFrequently: true});
+  const P = hex2rgb(pal.p), S = hex2rgb(pal.s), pl = lumOf(...P);
+  if(kind === 'logo'){
+    x.beginPath(); x.arc(64, 64, 58, 0, 7); x.fillStyle = pal.p; x.fill();
+    x.lineWidth = 7; x.strokeStyle = pal.s; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.stroke();
+    x.lineWidth = 2.5; x.strokeStyle = pal.a; x.beginPath(); x.arc(64, 64, 40, 0, 7); x.stroke();
+    x.fillStyle = pl > 0.6 ? '#111' : '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; const t = (label || '').slice(0, 4).toUpperCase(); x.font = `700 ${t.length > 3 ? 30 : 38}px "Barlow Condensed",Arial,sans-serif`; if(t) x.fillText(t, 64, 66);
+  } else {
+    const g = x.createLinearGradient(0, 100, 0, 150); g.addColorStop(0, pal.p); g.addColorStop(1, rgb2hex(...P.map(v => v * 0.6)));
+    x.fillStyle = g; x.beginPath(); x.ellipse(60, 152, 58, 52, 0, Math.PI, 2 * Math.PI); x.fill();
+    x.strokeStyle = pal.s; x.lineWidth = 4; x.beginPath(); x.moveTo(42, 106); x.quadraticCurveTo(60, 130, 78, 106); x.stroke();
+    x.fillStyle = '#c9cdd2'; x.beginPath(); x.moveTo(51, 82); x.lineTo(69, 82); x.lineTo(70, 112); x.quadraticCurveTo(60, 120, 50, 112); x.closePath(); x.fill();
+    const hg = x.createLinearGradient(0, 28, 0, 88); hg.addColorStop(0, '#e1e4e8'); hg.addColorStop(1, '#b7bcc3'); x.fillStyle = hg; x.beginPath(); x.ellipse(60, 56, 25, 31, 0, 0, 7); x.fill();
+  }
+  return analyze(x.getImageData(0, 0, W, H).data, W, H, kind);
+}
+
+/* ---------- colour handling: keep the picture's true hues, lift near-black so it reads on the dark page, and re-tint flat monochrome logos with the team palette ---------- */
+function toneFn(an, pal){
+  const kind = an.kind, minL = kind === 'logo' ? 0.2 : 0.16, P = hex2rgb(pal.p), S = hex2rgb(pal.s);
+  const retint = kind === 'logo' && an.mono && chroma(...P) >= 0.25;
+  const pl = retint ? liftTo(P, 0.4) : null, sl = retint ? (chroma(...S) >= 0.25 ? liftTo(S, 0.4) : P.map(v => v * 0.55)) : null;
+  return (r, g, b) => {
+    if(retint){ const l = lumOf(r, g, b), base = l > 0.5 ? pl : sl; return [base[0] * 0.85 + r * 0.15, base[1] * 0.85 + g * 0.15, base[2] * 0.85 + b * 0.15]; }
+    let [h, s, l] = rgb2hsl(r, g, b); if(s > 0.12) s = Math.min(1, s * 1.1 + 0.03); if(l < minL) l = minL; return hsl2rgb(h, s, l); };
+}
+function targetsFrom(an, n, seed, pal){
+  const rnd = rng(seed), step = an.total / n, out = {n, x: new Float32Array(n), y: new Float32Array(n), z: new Float32Array(n), fill: new Array(n)};
+  const bw = an.x1 - an.x0 + 1, bh = an.y1 - an.y0 + 1, sc = 2 / Math.max(bw, bh) * 0.98, mx = (an.x0 + an.x1 + 1) / 2, my = (an.y0 + an.y1 + 1) / 2, tone = toneFn(an, pal);
+  const emit = (k, i) => { const px = an.cx[i] + rnd(), py = an.cy[i] + rnd(), ny = (py - an.y0) / bh, nd = Math.min(1, an.cd[i] / (0.2 * Math.max(bw, bh))), l = lumOf(an.cr[i], an.cg[i], an.cb[i]);
+    out.x[k] = (px - mx) * sc; out.y[k] = (py - my) * sc;
+    out.z[k] = an.kind === 'bust' ? (Math.sqrt(nd) * 0.55 + (ny < 0.6 ? 0.3 : 0.3 * (1 - (ny - 0.6) / 0.4)) - 0.4 + (l - 0.5) * 0.06) : (Math.sqrt(nd) - 0.5) * 0.3;
+    const c = tone(an.cr[i], an.cg[i], an.cb[i]); out.fill[k] = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; };
+  const order = Uint32Array.from({length: an.count}, (_, i) => i);   // seeded shuffle: sampling in raster order leaves visible stripes
+  for(let i = order.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; }
+  let acc = 0, t = rnd() * step, k = 0;
+  for(let q = 0; q < order.length && k < n; q++){ const i = order[q]; acc += an.cw[i]; while(acc >= t && k < n){ emit(k++, i); t += step; } }
+  while(k < n) emit(k++, Math.floor(rnd() * an.count));
+  return out;   // always exactly n points
+}
+
+/* ---------- the point cloud ---------- */
+const all = new Set(), live = new Set(); let raf = 0, last = 0;
+class PSys {
+  constructor(canvas, o){ this.n = o.n; this.kind = o.kind; this.sway = !!o.sway; this.depth = o.kind === 'bust'; const n = this.n;
+    this.px = new Float32Array(n); this.py = new Float32Array(n); this.pz = new Float32Array(n); this.vx = new Float32Array(n); this.vy = new Float32Array(n); this.vz = new Float32Array(n);
+    this.tx = new Float32Array(n); this.ty = new Float32Array(n); this.tz = new Float32Array(n); this.sz = new Float32Array(n); this.fill = new Array(n).fill('#fff');
+    this.sx = new Float32Array(n); this.sy = new Float32Array(n); this.ss = new Float32Array(n); this.sd = new Float32Array(n);
+    const r = rng(n * 7919 + (this.depth ? 1 : 2)); for(let i = 0; i < n; i++) this.sz[i] = 0.75 + r() * 0.5;
+    this.formed = false; this.idle = true; this.visible = false; this.ready = false; this.yaw = 0; this.pitch = 0; this.ptr = {on: false, x: 0, y: 0}; this.t = 0; this.w = 0; this.h = 0; this.dpr = 1; this.ps = 2;
+    this.bind(canvas); all.add(this); }
+  bind(canvas){
+    if(this.ro) this.ro.disconnect(); if(this.io) this.io.disconnect(); if(this.canvas) this.unlisten();
+    this.canvas = canvas; this.w = 0;
+    this.ro = new ResizeObserver(() => { if(this.resize()){ this.draw(); if(this.ready) wake(this); } }); this.ro.observe(canvas);
+    this.io = new IntersectionObserver(es => { this.visible = es.some(e => e.isIntersecting); if(this.visible){ this.resize(); if(this.ready) wake(this); } }, {rootMargin: '120px'}); this.io.observe(canvas);
+    this.listen(); }
+  listen(){ const c = this.canvas;
+    this.onMove = e => { if(REDUCED) return; const r = c.getBoundingClientRect(), S = Math.min(r.width, r.height) * 0.46; this.ptr.x = (e.clientX - r.left - r.width / 2) / S; this.ptr.y = (e.clientY - r.top - r.height / 2) / S; this.ptr.on = true; wake(this); };
+    this.onLeave = () => { this.ptr.on = false; wake(this); };
+    c.addEventListener('pointermove', this.onMove); c.addEventListener('pointerdown', this.onMove); c.addEventListener('pointerleave', this.onLeave); c.addEventListener('pointercancel', this.onLeave); c.addEventListener('pointerup', e => { if(e.pointerType !== 'mouse') this.onLeave(); }); }
+  unlisten(){ const c = this.canvas; c.removeEventListener('pointermove', this.onMove); c.removeEventListener('pointerdown', this.onMove); c.removeEventListener('pointerleave', this.onLeave); c.removeEventListener('pointercancel', this.onLeave); }
+  rebind(canvas){ this.bind(canvas); this.ready = this.formed; if(this.formed){ this.idle = false; } return this; }
+  resize(){ const c = this.canvas, cw = c.clientWidth, ch = c.clientHeight; if(!cw || !ch) return false; const d = Math.min(2, window.devicePixelRatio || 1);
+    if(c.width !== Math.round(cw * d) || c.height !== Math.round(ch * d)){ c.width = Math.round(cw * d); c.height = Math.round(ch * d); }
+    this.w = cw; this.h = ch; this.dpr = d; this.ps = clamp(Math.sqrt(cw * ch * 0.42 / this.n) * 1.55, 1.1, 3.6); return true; }
+  setTarget(t){ const n = this.n, r = rng(hash('f' + n + t.fill[0]));
+    if(!this.formed){ for(let i = 0; i < n; i++){ const a = r() * 6.2832, d = REDUCED ? 0 : 1.15 + r() * 1.1; this.px[i] = t.x[i] + Math.cos(a) * d * (REDUCED ? 0 : 1); this.py[i] = t.y[i] + Math.sin(a) * d * (REDUCED ? 0 : 1); this.pz[i] = (r() - 0.5) * 1.2; }
+      this.formed = true; Object.assign(this, {tx: t.x, ty: t.y, tz: t.z}); this.fill = t.fill; }
+    else { // pair current particles with new targets along the same boustrophedon sweep, so the morph flows instead of crossing
+      const key = (x, y) => { const b = Math.floor((y + 1.3) * 9); return b * 4 + ((b & 1) ? x : -x); };
+      const A = Array.from({length: n}, (_, i) => i).sort((a, b) => key(this.px[a], this.py[a]) - key(this.px[b], this.py[b]));
+      const B = Array.from({length: n}, (_, i) => i).sort((a, b) => key(t.x[a], t.y[a]) - key(t.x[b], t.y[b]));
+      const tx = new Float32Array(n), ty = new Float32Array(n), tz = new Float32Array(n), fill = new Array(n);
+      for(let k = 0; k < n; k++){ tx[A[k]] = t.x[B[k]]; ty[A[k]] = t.y[B[k]]; tz[A[k]] = t.z[B[k]]; fill[A[k]] = t.fill[B[k]]; }
+      this.tx = tx; this.ty = ty; this.tz = tz; this.fill = fill; }
+    if(REDUCED){ this.px.set(this.tx); this.py.set(this.ty); this.pz.set(this.tz); this.vx.fill(0); this.vy.fill(0); this.vz.fill(0); }
+    this.ready = true; this.idle = false; this.resize(); this.draw(); wake(this); }
+  burst(){ if(REDUCED || !this.ready) return; for(let i = 0; i < this.n; i++){ const a = Math.random() * 6.2832, f = 0.8 + Math.random() * 1.6; this.vx[i] += Math.cos(a) * f; this.vy[i] += Math.sin(a) * f; this.vz[i] += (Math.random() - 0.5) * f; } this.idle = false; }
+  step(dt){
+    const n = this.n, k = 40, c = 7.6, px = this.px, py = this.py, pz = this.pz, vx = this.vx, vy = this.vy, vz = this.vz, tx = this.tx, ty = this.ty, tz = this.tz, P = this.ptr, R = 0.3, R2 = R * R;
+    let e = 0; this.t += dt;
+    for(let i = 0; i < n; i++){
+      let ax = k * (tx[i] - px[i]) - c * vx[i], ay = k * (ty[i] - py[i]) - c * vy[i], az = k * (tz[i] - pz[i]) - c * vz[i];
+      if(P.on){ const dx = px[i] - P.x, dy = py[i] - P.y, d2 = dx * dx + dy * dy; if(d2 < R2 && d2 > 1e-6){ const d = Math.sqrt(d2), f = (1 - d / R) ** 2 * 120; ax += dx / d * f - dy / d * f * 0.9; ay += dy / d * f + dx / d * f * 0.9; az += f * 0.15; } }
+      vx[i] += ax * dt; vy[i] += ay * dt; vz[i] += az * dt; px[i] += vx[i] * dt; py[i] += vy[i] * dt; pz[i] += vz[i] * dt;
+      e += vx[i] * vx[i] + vy[i] * vy[i] + (tx[i] - px[i]) ** 2 + (ty[i] - py[i]) ** 2; }
+    const wantYaw = this.depth && !REDUCED ? (P.on ? clamp(P.x, -1, 1) * 0.42 : this.sway ? Math.sin(this.t * 0.7) * 0.16 : 0) : 0, wantPitch = this.depth && !REDUCED ? (P.on ? -clamp(P.y, -1, 1) * 0.2 : this.sway ? Math.sin(this.t * 0.5 + 1) * 0.05 : 0) : 0;
+    const g = Math.min(1, dt * 6); this.yaw += (wantYaw - this.yaw) * g; this.pitch += (wantPitch - this.pitch) * g;
+    this.draw();
+    if(e / n < 4e-7 && !P.on && !this.sway && Math.abs(wantYaw - this.yaw) < 2e-3 && Math.abs(wantPitch - this.pitch) < 2e-3){ px.set(tx); py.set(ty); pz.set(tz); vx.fill(0); vy.fill(0); vz.fill(0); this.yaw = wantYaw; this.pitch = wantPitch; this.draw(); this.idle = true; } }
+  draw(){
+    const c = this.canvas; if(!this.w && !this.resize()) return; const ctx = c.getContext('2d'), n = this.n, d = this.dpr, W = c.width, H = c.height, S = Math.min(W, H) * 0.5 * 0.92, cx = W / 2, cy = H / 2;
+    const cyw = Math.cos(this.yaw), syw = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), base = this.ps * d, sx = this.sx, sy = this.sy, ss = this.ss, sd = this.sd;
+    ctx.clearRect(0, 0, W, H);
+    for(let i = 0; i < n; i++){ const x0 = this.px[i], y0 = this.py[i], z0 = this.pz[i], x1 = x0 * cyw + z0 * syw, z1 = -x0 * syw + z0 * cyw, y1 = y0 * cp - z1 * sp, z2 = y0 * sp + z1 * cp, f = 1 / (1 - z2 * 0.28);
+      sx[i] = cx + x1 * S * f; sy[i] = cy + y1 * S * f; ss[i] = this.sz[i] * base * f * (this.depth ? 0.9 + z2 * 0.35 : 1); sd[i] = z2; }
+    const layers = this.depth ? [[-9, -0.08, 0.7], [-0.08, 0.22, 0.88], [0.22, 9, 1]] : [[-9, 9, 1]], fill = this.fill;
+    for(const [lo, hi, a] of layers){ ctx.globalAlpha = a; for(let i = 0; i < n; i++){ const z = sd[i]; if(z < lo || z >= hi) continue; const s = ss[i]; ctx.fillStyle = fill[i]; ctx.fillRect(sx[i] - s / 2, sy[i] - s / 2, s, s); } }
+    ctx.globalAlpha = 1; }
+}
+function tick(now){ raf = 0; if(mode !== 'particle') return; const dt = Math.min(0.033, (now - last) / 1000 || 0.016); last = now; let stepped = 0;
+  for(const s of live){ if(!s.canvas.isConnected){ live.delete(s); if(!s.keep) all.delete(s); continue; } if(!s.visible || !s.ready) continue; stepped++; s.step(dt); if(s.idle) live.delete(s); }
+  if(stepped) raf = requestAnimationFrame(tick); }
+function wake(s){ if(mode !== 'particle') return; s.idle = false; live.add(s); if(!raf){ last = performance.now(); raf = requestAnimationFrame(tick); } }
+
+/* ---------- mode ---------- */
+function setMode(m){ if(m !== 'particle' && m !== 'photo' || m === mode) return; mode = m; root.dataset.pmode = m;
+  document.querySelectorAll('.pv-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pvm === m)));
+  if(m === 'particle') all.forEach(s => { if(s.canvas.isConnected && s.ready){ s.burst(); wake(s); } }); }
+const segHTML = (cls = '') => `<span class="pv-seg ${cls}" role="group" aria-label="Image style"><button type="button" data-pvm="particle" aria-pressed="${mode === 'particle'}">Particle</button><button type="button" data-pvm="photo" aria-pressed="${mode === 'photo'}">Photo</button></span>`;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pvm]'); if(!b) return; e.preventDefault(); e.stopPropagation(); setMode(b.dataset.pvm); }, true);   // capture: a switch on a card must not open the card
+
+/* ---------- attach a particle canvas to a host element that holds (or will hold) the standard image ---------- */
+const slots = {};
+function attach(host, imgEl, o){
+  if(host.dataset.pv) return; host.dataset.pv = '1'; host.classList.add('pv-host');
+  const pal = o.pal || paletteFor(host, o.ab), kind = o.kind, url = o.url || (imgEl && (imgEl.getAttribute('src') || imgEl.currentSrc)) || '';
+  if(imgEl){ imgEl.classList.add('pv-src'); const ok = () => host.classList.toggle('pv-noimg', !(imgEl.complete && imgEl.naturalWidth > 0)); imgEl.addEventListener('load', ok); imgEl.addEventListener('error', () => host.classList.add('pv-noimg')); if(imgEl.complete) ok(); } else host.classList.add('pv-noimg');
+  host.style.setProperty('--pv-a', pal.a); host.style.setProperty('--pv-s', pal.s); host.style.setProperty('--pv-ink', pal.ink);
+  const cv = document.createElement('canvas'); cv.className = 'pv-cv'; cv.setAttribute('aria-hidden', 'true'); host.appendChild(cv);
+  let sys = o.slot && slots[o.slot]; if(sys) sys.rebind(cv); else { sys = new PSys(cv, {n: o.n, kind, sway: o.sway}); if(o.slot){ slots[o.slot] = sys; sys.keep = true; } }
+  const begin = () => loadImage(url).then(im => { let an = im && sampleImage(im, kind), src = 'image';
+    if(!an){ an = fallbackAnalysis(kind, pal, o.label); src = kind === 'logo' ? 'emblem' : 'silhouette'; }
+    if(!host.isConnected && !o.slot) return; host.dataset.pvsrc = src;
+    if(src === 'image' && kind === 'logo' && an.pal[0]) host.style.setProperty('--pv-a', an.pal[0]);
+    sys.setTarget(targetsFrom(an, o.n, hash(url + kind), pal)); host.classList.add('pv-ready'); if(o.onReady) o.onReady(an); });
+  const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); begin(); } }, {rootMargin: '300px'}); io.observe(host);
+  return sys;
+}
+
+/* ---------- enhancers ---------- */
+function cardFace(face){
+  if(face.dataset.pv) return; const card = face.closest('.pcard'), img = face.querySelector('img'); if(!card) return;
+  let ab = ''; try{ const p = (typeof M !== 'undefined') && M.players.find(x => x.id === card.dataset.pid); ab = p ? p.tm : ''; }catch(e){}
+  attach(face, img, {kind: 'bust', n: 1500, ab, label: ab});
+  const jw = face.closest('.jw'); if(jw && !card.querySelector('.pv-row')){ jw.insertAdjacentHTML('afterend', `<div class="pv-row">${segHTML('sm')}</div>`); }
+}
+function teamLogo(img){
+  if(img.dataset.pv) return; const hero = img.closest('.team-hero, .pb-top'); let ab = ''; const a = hero && hero.querySelector('[data-schedteam],[data-pbteam],[data-nteam],[data-team]'); if(a) ab = (a.dataset.schedteam || a.dataset.pbteam || a.dataset.nteam || a.dataset.team || '').split('-')[0];
+  const wrap = document.createElement('span'), box = document.createElement('span'); wrap.className = 'pv-logo'; box.className = 'pv-box';
+  img.parentNode.insertBefore(wrap, img); wrap.appendChild(box); box.appendChild(img); img.dataset.pv = 'w';
+  const pal = paletteFor(hero || img, ab); wrap.style.setProperty('--pv-a', pal.a); wrap.style.setProperty('--pv-ink', pal.ink);
+  attach(box, img, {kind: 'logo', n: 1800, ab, pal, label: ab}); wrap.insertAdjacentHTML('beforeend', segHTML('sm'));
+}
+function splitView(head){
+  const panel = head.closest('#playerPanel'); if(!panel || panel.querySelector('.pv-split')) return;
+  const q = s => head.querySelector(s), headImg = q('.p-photo .p-hs') || q('.p-right .p-ring img.pl'), logoImg = q('.p-photo .p-logo') || q('.p-blogo');
+  const kick = q('.p-mid .kicker'), teamName = kick ? kick.textContent.replace(/\s*→\s*$/, '').trim() : '', ab = kick ? (kick.dataset.team || kick.dataset.nteam || '').split('-')[0] : '';
+  const h2 = q('.p-mid h2'), name = h2 && h2.childNodes[0] ? h2.childNodes[0].textContent.trim() : '';
+  const pal = paletteFor(head, ab), words = teamName.split(' '), nick = words.length > 1 ? words.pop() : '', city = words.join(' ');
+  const tiles = (node, max = 6) => node ? [...node.children].slice(0, max).map(d => { const b = d.querySelector('b'), s = d.querySelector('span'); return b && s ? `<div><b>${esc(b.textContent)}</b><span>${esc(s.textContent)}</span></div>` : ''; }).join('') : '';
+  const cur = tiles(panel.querySelector('.bigstats'));
+  const sec = [...panel.querySelectorAll('.p-sec')].find(x => /project|per game/i.test(x.textContent)), grid = sec && sec.nextElementSibling && sec.nextElementSibling.classList.contains('proj-grid') ? sec.nextElementSibling : null, proj = tiles(grid), projLbl = sec ? (sec.firstElementChild || sec).textContent.split('·')[0].trim() || 'Projected' : 'Projected';
+  const html = `<section class="pv-split" style="--pv-a:${pal.a};--pv-s:${pal.s};--pv-t:${pal.t};--pv-ink:${pal.ink}" aria-label="Player and team visuals">
+    <div class="pv-split-top"><span class="pv-kick">Player · Team</span>${segHTML()}</div>
+    <div class="pv-grid">
+      <div class="pv-cell pv-bustcell"><div class="pv-stage pv-bust">${headImg ? `<img class="pv-photo" alt="${esc(name || 'Player')}" src="${esc(headImg.getAttribute('src'))}">` : ''}</div><div class="pv-cap">${esc(name)}</div></div>
+      <div class="pv-cell pv-team"><div class="pv-stage logo pv-emblem">${logoImg ? `<img class="pv-photo" alt="${esc(teamName)} logo" src="${esc(logoImg.getAttribute('src'))}">` : ''}</div><div class="pv-cap"><small>${esc(city || 'Team')}</small>${esc(nick || teamName)}</div></div>
+      <div class="pv-stats">${cur ? `<div><h5>Current</h5><div class="pv-tiles">${cur}</div></div>` : ''}${proj ? `<div><h5>${esc(projLbl)}</h5><div class="pv-tiles">${proj}</div></div>` : ''}</div>
+    </div></section>`;
+  head.insertAdjacentHTML('afterend', html);
+  const sp = head.nextElementSibling, b = sp.querySelector('.pv-bust'), e = sp.querySelector('.pv-emblem');
+  // both stages carry the photo as a plain <img> (Photo mode) and a canvas on top (Particle mode); same slots every time, so a new player morphs from the last one
+  const style = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom';
+  [[b, 'bust', 4800, 'bust', true], [e, 'logo', 3000, 'logo', false]].forEach(([stage, kind, n, slot, sway]) => { const im = stage.querySelector('img'); if(im) im.style.cssText = style + (kind === 'logo' ? ';object-position:center' : '');
+    attach(stage, im, {kind, n, slot, sway, pal, ab, label: ab || nick}); });
+}
+let queued = false;
+function scan(){ queued = false;
+  document.querySelectorAll('.pcard .pc-face:not([data-pv])').forEach(cardFace);
+  document.querySelectorAll('.team-hero .pb-logo:not([data-pv]), .pb-top .pb-logo:not([data-pv])').forEach(teamLogo);
+  document.querySelectorAll('#playerPanel .p-head').forEach(splitView);
+  for(const s of all) if(!s.keep && !s.canvas.isConnected){ all.delete(s); live.delete(s); s.ro.disconnect(); s.io.disconnect(); } }
+const queue = () => { if(!queued){ queued = true; setTimeout(scan, 60); } };
+new MutationObserver(queue).observe(document.body, {childList: true, subtree: true});
+queue();
+window.CSParticles = {attach, setMode, get mode(){ return mode; }, analyze, fallbackAnalysis, targetsFrom, systems: all};
+})();
+</script>
+<!--cs-particles-end-->
 <script type="text/plain" id="updater">
 #!/usr/bin/env python3
 # Clutch Matrix weekly updater, used by the scheduled weekly update.
